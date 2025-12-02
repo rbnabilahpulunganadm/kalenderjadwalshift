@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Shift 5 Pekan - Klinik Nabilah Pulungan 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* --- GRID LAYOUT RESPONSIVE (1/2/3 Kolom) --- */
+        .year-grid {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .year-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1280px) {
+            .year-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* Sel Tanggal */
+        .day-cell {
+            border: 1px solid #e2e8f0;
+            background: white;
+            min-height: 90px;
+            font-size: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .day-header {
+            padding: 4px 6px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.8rem;
+        }
+
+        .is-sunday { color: #ef4444; }
+        .is-today { background-color: #dbeafe; }
+
+        /* Shift Info */
+        .shift-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .shift-row {
+            padding: 3px 4px;
+            border-radius: 3px;
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            line-height: 1.2;
+            margin-bottom: 1px;
+        }
+
+        .shift-label {
+            font-weight: 800;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 1px;
+        }
+
+        .shift-names {
+            font-weight: 600;
+            font-size: 0.7rem;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        /* Warna Shift */
+        .row-pagi { background-color: #fef9c3; color: #854d0e; border-left: 4px solid #eab308; } 
+        .row-sore { background-color: #dbeafe; color: #1e40af; border-left: 4px solid #3b82f6; } 
+        .row-libur { background-color: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; } 
+        .row-jumat-full { background-color: #dcfce7; color: #14532d; border-left: 4px solid #22c55e; flex-grow: 1; }
+        .row-empty { background-color: #f3f4f6; color: #64748b; border-left: 4px solid #94a3b8; }
+
+        /* Judul Bulan */
+        .month-title {
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 8px 8px 0 0;
+            letter-spacing: 0.5px;
+        }
+
+        .week-days-header {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            background: #cbd5e1;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #94a3b8;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            border-left: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .btn-print {
+            background-color: #2563eb;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s;
+            text-align: center;
+            display: inline-block;
+        }
+        .btn-print:hover { background-color: #1d4ed8; }
+
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white; padding: 0; }
+            .year-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .month-container { break-inside: avoid; margin-bottom: 10px; page-break-inside: avoid; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body class="p-2 md:p-6">
+
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-6 no-print">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 uppercase">Jadwal Shift 2026 (Siklus 5 Pekan)</h1>
+            <p class="text-gray-600 mt-1 text-sm md:text-base">Klinik Nabilah Pulungan (Revisi 5 Pekan Full)</p>
+            
+            <div class="flex flex-wrap justify-center gap-2 md:gap-4 mt-4 text-xs md:text-sm font-medium">
+                <div class="flex items-center bg-white px-2 py-1 rounded shadow-sm"><span class="w-3 h-3 bg-yellow-100 border-l-2 border-yellow-500 mr-2"></span>Pagi</div>
+                <div class="flex items-center bg-white px-2 py-1 rounded shadow-sm"><span class="w-3 h-3 bg-blue-100 border-l-2 border-blue-500 mr-2"></span>Sore</div>
+                <div class="flex items-center bg-white px-2 py-1 rounded shadow-sm"><span class="w-3 h-3 bg-green-100 border-l-2 border-green-500 mr-2"></span>Jumat (Full)</div>
+                <div class="flex items-center bg-white px-2 py-1 rounded shadow-sm"><span class="w-3 h-3 bg-red-100 border-l-2 border-red-500 mr-2"></span>Libur</div>
+            </div>
+
+            <div class="mt-4">
+                <button onclick="window.print()" class="btn-print">
+                    <i class="fas fa-file-pdf mr-2"></i> Simpan PDF / Cetak
+                </button>
+            </div>
+        </div>
+
+        <div id="calendar-container" class="year-grid">
+            <!-- Calendar generated by JS -->
+        </div>
+    </div>
+
+    <script>
+        // --- DATA SIKLUS 5 PEKAN (35 HARI) FULL REVISI ---
+        // 'p': Pagi, 's': Sore, 'l': Libur
+        // Catatan: Hari Minggu diisi mengikuti pola Tim Pagi Senin berikutnya untuk kesinambungan.
+        
+        const rosterCycle = [
+            // ================= PEKAN 1 (Sesuai Gambar) =================
+            // Libur Putar: Rina -> Riska -> Linda -> Desva -> Aisyah
+            { p: ["Riska", "Linda"], s: ["Desva", "Aisyah"], l: ["Rina"] }, // 0: Senin
+            { p: ["Riska", "Rina"], s: ["Desva", "Linda"], l: ["Aisyah"] }, // 1: Selasa
+            { p: ["Aisyah", "Rina"], s: ["Riska", "Linda"], l: ["Desva"] }, // 2: Rabu
+            { p: ["Desva", "Aisyah"], s: ["Riska", "Rina"], l: ["Linda"] }, // 3: Kamis (1 Jan 2026)
+            { p: ["Desva", "Aisyah", "Riska"], s: ["Rina", "Linda"], l: [] }, // 4: Jumat
+            { p: ["Linda", "Desva", "Riska"], s: ["Aisyah", "Rina"], l: [] }, // 5: Sabtu
+            // Minggu Pekan 1 -> Mirror Senin Pekan 2
+            { p: ["Linda", "Desva"], s: ["Aisyah", "Rina"], l: ["Riska"] }, // 6: Ahad
+
+            // ================= PEKAN 2 (Sesuai Gambar) =================
+            { p: ["Linda", "Desva"], s: ["Aisyah", "Rina"], l: ["Riska"] }, // 7: Senin
+            { p: ["Riska", "Linda"], s: ["Desva", "Aisyah"], l: ["Rina"] }, // 8: Selasa
+            { p: ["Riska", "Rina"], s: ["Desva", "Linda"], l: ["Aisyah"] }, // 9: Rabu
+            { p: ["Aisyah", "Rina"], s: ["Riska", "Linda"], l: ["Desva"] }, // 10: Kamis
+            { p: ["Aisyah", "Rina", "Riska"], s: ["Linda", "Desva"], l: [] }, // 11: Jumat
+            { p: ["Desva", "Aisyah", "Linda"], s: ["Riska", "Rina"], l: [] }, // 12: Sabtu
+            // Minggu Pekan 2 -> Mirror Senin Pekan 3
+            { p: ["Desva", "Aisyah"], s: ["Riska", "Rina"], l: ["Linda"] }, // 13: Ahad
+
+            // ================= PEKAN 3 (Sesuai Gambar) =================
+            { p: ["Desva", "Aisyah"], s: ["Riska", "Rina"], l: ["Linda"] }, // 14: Senin
+            { p: ["Linda", "Desva"], s: ["Aisyah", "Rina"], l: ["Riska"] }, // 15: Selasa
+            { p: ["Riska", "Linda"], s: ["Desva", "Aisyah"], l: ["Rina"] }, // 16: Rabu
+            { p: ["Riska", "Rina"], s: ["Desva", "Linda"], l: ["Aisyah"] }, // 17: Kamis
+            { p: ["Riska", "Rina", "Linda"], s: ["Aisyah", "Desva"], l: [] }, // 18: Jumat
+            { p: ["Aisyah", "Rina", "Linda"], s: ["Linda", "Riska"], l: [] }, // 19: Sabtu (Note: Gambar Sabtu sore Linda, Riska)
+            // Minggu Pekan 3 -> Mirror Senin Pekan 4
+            { p: ["Aisyah", "Rina"], s: ["Riska", "Linda"], l: ["Desva"] }, // 20: Ahad
+
+            // ================= PEKAN 4 (DATA BARU - Sesuai Gambar) =================
+            { p: ["Aisyah", "Rina"], s: ["Riska", "Linda"], l: ["Desva"] }, // 21: Senin
+            { p: ["Desva", "Aisyah"], s: ["Riska", "Rina"], l: ["Linda"] }, // 22: Selasa
+            { p: ["Linda", "Desva"], s: ["Aisyah", "Rina"], l: ["Riska"] }, // 23: Rabu
+            { p: ["Riska", "Linda"], s: ["Desva", "Aisyah"], l: ["Rina"] }, // 24: Kamis
+            { p: ["Riska", "Linda", "Desva"], s: ["Aisyah", "Rina"], l: [] }, // 25: Jumat
+            { p: ["Riska", "Rina", "Aisyah"], s: ["Desva", "Linda"], l: [] }, // 26: Sabtu
+            // Minggu Pekan 4 -> Mirror Senin Pekan 5
+            { p: ["Riska", "Rina"], s: ["Desva", "Linda"], l: ["Aisyah"] }, // 27: Ahad
+
+            // ================= PEKAN 5 (DATA BARU - Pola Rotasi) =================
+            { p: ["Riska", "Rina"], s: ["Desva", "Linda"], l: ["Aisyah"] }, // 28: Senin (Pagi rotasi ke Riska/Rina, Libur rotasi ke Aisyah)
+            { p: ["Aisyah", "Rina"], s: ["Riska", "Linda"], l: ["Desva"] }, // 29: Selasa
+            { p: ["Desva", "Aisyah"], s: ["Riska", "Rina"], l: ["Linda"] }, // 30: Rabu
+            { p: ["Linda", "Desva"], s: ["Aisyah", "Rina"], l: ["Riska"] }, // 31: Kamis
+            { p: ["Linda", "Riska", "Rina"], s: ["Desva", "Aisyah"], l: [] }, // 32: Jumat
+            { p: ["Aisyah", "Rina", "Linda"], s: ["Riska", "Desva"], l: [] }, // 33: Sabtu
+            // Minggu Pekan 5 -> Mirror Senin Pekan 1 (Restart Cycle)
+            { p: ["Riska", "Linda"], s: ["Desva", "Aisyah"], l: ["Rina"] }  // 34: Ahad
+        ];
+
+        const year = 2026;
+        const container = document.getElementById('calendar-container');
+        const months = [
+            "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+            "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+        ];
+        const daysShort = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+        // OFFSET START
+        // 1 Januari 2026 = KAMIS. Di array rosterCycle, Kamis Pekan 1 adalah index 3.
+        const startOffset = 3; 
+
+        function getDayOfYear(date) {
+            const start = new Date(date.getFullYear(), 0, 0);
+            const diff = date - start;
+            const oneDay = 1000 * 60 * 60 * 24;
+            return Math.floor(diff / oneDay) - 1; 
+        }
+
+        for (let m = 0; m < 12; m++) {
+            const monthDiv = document.createElement('div');
+            monthDiv.className = 'month-container bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden';
+
+            const title = document.createElement('div');
+            title.className = 'month-title';
+            title.innerText = `${months[m]} ${year}`;
+            monthDiv.appendChild(title);
+
+            const headerRow = document.createElement('div');
+            headerRow.className = 'week-days-header';
+            for (let d = 0; d < 7; d++) {
+                const h = document.createElement('div');
+                h.innerText = daysShort[d];
+                if (d === 0) h.style.color = '#ef4444'; 
+                headerRow.appendChild(h);
+            }
+            monthDiv.appendChild(headerRow);
+
+            const grid = document.createElement('div');
+            grid.className = 'calendar-grid';
+
+            const firstDay = new Date(year, m, 1);
+            const lastDay = new Date(year, m + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startDayOfWeek = firstDay.getDay(); 
+
+            // Tambahkan sel kosong di awal bulan
+            for (let i = 0; i < startDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'day-cell bg-gray-50';
+                grid.appendChild(emptyCell);
+            }
+
+            // Isi tanggal
+            for (let d = 1; d <= daysInMonth; d++) {
+                const currentDate = new Date(year, m, d);
+                const dayOfWeek = currentDate.getDay(); 
+
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+                if (dayOfWeek === 0) cell.classList.add('is-sunday');
+
+                const dateHeader = document.createElement('div');
+                dateHeader.className = 'day-header';
+                dateHeader.innerHTML = `<span>${d}</span>`;
+                cell.appendChild(dateHeader);
+
+                // --- LOGIKA SHIFT 5 PEKAN ---
+                const dayIndexYear = getDayOfYear(currentDate);
+                // Modulo 35 hari (7 hari x 5 pekan)
+                const rosterIndex = (dayIndexYear + startOffset) % 35;
+                const todayShift = rosterCycle[rosterIndex];
+
+                const infoBox = document.createElement('div');
+                infoBox.className = 'shift-info';
+
+                if (todayShift) {
+                    
+                    if (dayOfWeek === 5) { // JUMAT HIJAU (Gabung Pagi & Sore)
+                        const allStaff = [...todayShift.p, ...todayShift.s];
+                        const uniqueStaff = [...new Set(allStaff)];
+                        const r = document.createElement('div');
+                        r.className = 'shift-row row-jumat-full';
+                        r.innerHTML = `<span class="shift-label">MASUK:</span><span class="shift-names">${uniqueStaff.join(', ')}</span>`;
+                        infoBox.appendChild(r);
+                    } 
+                    else {
+                        // Render Pagi
+                        if (todayShift.p.length > 0) {
+                            const r = document.createElement('div');
+                            r.className = 'shift-row row-pagi';
+                            r.innerHTML = `<span class="shift-label">PAGI</span><span class="shift-names">${todayShift.p.join(', ')}</span>`;
+                            infoBox.appendChild(r);
+                        }
+                        // Render Sore
+                        if (todayShift.s.length > 0) {
+                            const r = document.createElement('div');
+                            r.className = 'shift-row row-sore';
+                            r.innerHTML = `<span class="shift-label">SORE</span><span class="shift-names">${todayShift.s.join(', ')}</span>`;
+                            infoBox.appendChild(r);
+                        }
+                        // Render Libur
+                        if (todayShift.l.length > 0) {
+                            const r = document.createElement('div');
+                            r.className = 'shift-row row-libur';
+                            r.innerHTML = `<span class="shift-label">LIBUR</span><span class="shift-names">${todayShift.l.join(', ')}</span>`;
+                            infoBox.appendChild(r);
+                        }
+                    }
+                }
+                cell.appendChild(infoBox);
+                grid.appendChild(cell);
+            }
+            monthDiv.appendChild(grid);
+            container.appendChild(monthDiv);
+        }
+    </script>
+</body>
+</html>
